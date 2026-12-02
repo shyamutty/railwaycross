@@ -1,0 +1,10 @@
+[
+  {
+    "id": "sample-not-live-001",
+    "observedAt": "2026-01-01T00:00:00+05:30",
+    "event": "unknown",
+    "source": "Repository sample record — not a real observation",
+    "notes": "Replace with a sourced observation before publishing operational information.",
+    "confidence": "low"
+  }
+]
