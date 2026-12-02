@@ -1,6 +1,5 @@
 {
   "provider": "railradar",
   "trainNumbers": [],
-  "pollingNote": "Populate only with train numbers verified to pass Kaggadasapura. Empty by default to prevent speculative API calls.",
-  "crossingReference": "LC136 (provisional; unverified)"
+  "pollingNote": "Add only verified train numbers. The live API provides train status, not a guaranteed timetable."
 }
