@@ -57,7 +57,7 @@ function runsToday(days: string, weekday: string) {
 }
 
 function minutesOf(time: string) {
-  const match = /^(\\d{1,2}):(\\d{2})$/.exec(time);
+  const match = /^([0-9]{1,2}):([0-9]{2})$/.exec(time);
   return match ? Number(match[1]) * 60 + Number(match[2]) : -1;
 }
 
@@ -85,9 +85,7 @@ function formatStamp(value: string) {
 function liveSummary(snapshot: LiveTrain | undefined, destinationCode: string) {
   const data = snapshot?.payload?.data;
   if (!data) return null;
-  const train = data.route?.find(stop =>
-    stop.stationCode === (snapshot?.trainNumber === '66584' || snapshot?.trainNumber === '16530' ? 'BYPL' : 'BLRR')
-  );
+  const train = data.route?.find(stop => stop.stationCode === destinationCode);
   const expected = train?.actualArrival || train?.scheduledArrival;
   return { data, expected };
 }
