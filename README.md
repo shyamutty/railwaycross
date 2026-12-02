@@ -14,18 +14,19 @@ A personal live-train dashboard for the Baiyyappanahalli (BYPL) ↔ Belandur Roa
 
 GitHub Pages is static hosting and must not contain the RailRadar API key. The `worker/` folder contains a Cloudflare Worker proxy.
 
-1. Install Node.js and sign in to Cloudflare:
+1. Install Node.js, then open a terminal in the repository and enter the Worker folder:
    ```bash
+   cd worker
    npx wrangler login
    ```
-2. From the repository root, add the RailRadar key as a Worker secret:
+2. Add the RailRadar key as a Worker secret:
    ```bash
-   npx wrangler secret put RAILRADAR_API_KEY --config worker/wrangler.toml
+   npx wrangler secret put RAILRADAR_API_KEY
    ```
    Paste the RailRadar key when prompted. Do not put it in GitHub files or frontend environment variables.
 3. Deploy the Worker:
    ```bash
-   npx wrangler deploy --config worker/wrangler.toml
+   npx wrangler deploy
    ```
    Copy the deployed Worker URL (for example, `https://railwaycross-live.<your-subdomain>.workers.dev`).
 4. In GitHub, open **Settings → Secrets and variables → Actions → Variables → New repository variable**:
