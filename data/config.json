@@ -10,6 +10,11 @@
       "name": "Belandur Road"
     }
   },
-  "trainNumbers": [],
+  "trainNumbers": [
+    "16529",
+    "16530",
+    "66583",
+    "66584"
+  ],
   "pollingNote": "The timetable is fetched for both directions. Live train status is refreshed twice daily to stay within the RailRadar free-tier request limits."
 }

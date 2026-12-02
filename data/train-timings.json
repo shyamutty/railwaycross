@@ -1,1 +1,54 @@
-[]
+[
+  {
+    "trainNumber": "66584",
+    "trainName": "Dharmapuri - KSR Bengaluru MEMU",
+    "trainType": "MEMU",
+    "fromStation": "BLRR",
+    "departureTime": "07:07",
+    "toStation": "BYPL",
+    "arrivalTime": "07:18",
+    "direction": "BLRR → BYPL",
+    "days": "Daily",
+    "source": "RailRadar API scheduled timetable",
+    "lastVerifiedAt": "2026-12-02T13:46:56+05:30"
+  },
+  {
+    "trainNumber": "16530",
+    "trainName": "SMVT Bengaluru Express",
+    "trainType": "Mail/Express",
+    "fromStation": "BLRR",
+    "departureTime": "19:00",
+    "toStation": "BYPL",
+    "arrivalTime": "19:39",
+    "direction": "BLRR → BYPL",
+    "days": "Daily",
+    "source": "RailRadar API scheduled timetable",
+    "lastVerifiedAt": "2026-12-02T13:46:56+05:30"
+  },
+  {
+    "trainNumber": "16529",
+    "trainName": "Karaikal Express",
+    "trainType": "Mail/Express",
+    "fromStation": "BYPL",
+    "departureTime": "07:39",
+    "toStation": "BLRR",
+    "arrivalTime": "07:48",
+    "direction": "BYPL → BLRR",
+    "days": "Daily",
+    "source": "RailRadar API scheduled timetable",
+    "lastVerifiedAt": "2026-12-02T13:46:48+05:30"
+  },
+  {
+    "trainNumber": "66583",
+    "trainName": "KSR Bengaluru - Dharmapuri MEMU",
+    "trainType": "MEMU",
+    "fromStation": "BYPL",
+    "departureTime": "18:45",
+    "toStation": "BLRR",
+    "arrivalTime": "18:54",
+    "direction": "BYPL → BLRR",
+    "days": "Daily",
+    "source": "RailRadar API scheduled timetable",
+    "lastVerifiedAt": "2026-12-02T13:46:48+05:30"
+  }
+]
