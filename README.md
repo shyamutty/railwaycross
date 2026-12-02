@@ -4,39 +4,21 @@ A small personal dashboard for keeping verified train timetable information in o
 
 ## What it shows
 - Train name and number
-- Scheduled time
-- Running days
-- Direction
-- Source and last verification date (maintained in the data file)
+- Scheduled departure and arrival time between the configured stations
+- Running days and direction
+- Source and last verification date
 
-## Add timetable entries
+## Current timetable
+The timetable is retrieved from RailRadar for both directions. Local/MEMU and express services are included when returned by the station-pair API. The current verified dataset contains four services; it is refreshed automatically.
 
-Edit `data/train-timings.json`. Each entry follows this format:
+## RailRadar integration
 
-```json
-[
-  {
-    "trainNumber": "12345",
-    "trainName": "Example Express",
-    "scheduledTime": "08:30",
-    "direction": "Towards destination",
-    "days": "Daily",
-    "source": "Official railway timetable",
-    "lastVerifiedAt": "2026-12-02T00:00:00+05:30"
-  }
-]
-```
+The scheduled GitHub Actions workflow refreshes the timetable and live train status twice daily. The API key is stored as the GitHub Actions repository secret `RAILRADAR_API_KEY`; it is never included in frontend code.
 
-The example above is only a format illustration, not a real train or verified time. Do not add guessed timings.
-
-## RailRadar live status (optional)
-
-The scheduled GitHub Actions workflow can poll live status for train numbers listed in `data/config.json`. The API key is stored as the GitHub Actions repository secret `RAILRADAR_API_KEY`; it is never included in frontend code.
-
-- Add only verified train numbers to `data/config.json`.
-- The live-status API is separate from the timetable. A GPS/status response must not be presented as a scheduled arrival time.
-- The workflow runs hourly and can also be started manually from the Actions tab.
-- Check the provider's current API documentation and rate limits before enabling polling.
+- Scheduled timings are stored in `data/train-timings.json`.
+- Live status snapshots are stored separately in `data/railradar_live.json`.
+- The two data sources are intentionally distinct: live GPS/status must not be presented as a scheduled time.
+- The workflow can also be started manually from the Actions tab.
 
 ## Run locally
 
