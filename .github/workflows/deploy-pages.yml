@@ -33,6 +33,8 @@ jobs:
       - name: Validate source data
         run: python scripts/validate_data.py
       - name: Build site
+        env:
+          VITE_RAILRADAR_WORKER_URL: ${{ vars.RAILRADAR_WORKER_URL }}
         run: npm run build
       - name: Configure Pages
         uses: actions/configure-pages@v5
