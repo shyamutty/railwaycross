@@ -8,6 +8,7 @@ railway-gate state or whether a road user can safely cross.
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
@@ -28,11 +29,10 @@ def main() -> int:
 
     key = os.environ.get("RAILRADAR_API_KEY", "").strip()
     if not key:
-        print("RAILRADAR_API_KEY is not set; skipping live data fetch.")
-        return 0
+        raise RuntimeError("RAILRADAR_API_KEY is not configured in GitHub Actions secrets.")
 
     snapshots = []
-    for number in numbers:
+    for index, number in enumerate(numbers):
         if not isinstance(number, str) or not number.isdigit() or not (4 <= len(number) <= 6):
             raise ValueError(f"Invalid train number in data/config.json: {number!r}")
         request = urllib.request.Request(
@@ -40,19 +40,24 @@ def main() -> int:
             headers={"Authorization": f"Bearer {key}", "Accept": "application/json"},
         )
         try:
-            with urllib.request.urlopen(request, timeout=20) as response:
+            with urllib.request.urlopen(request, timeout=30) as response:
                 payload = json.loads(response.read().decode("utf-8"))
+                if not payload.get("success"):
+                    raise RuntimeError(f"RailRadar returned an unsuccessful response for train {number}.")
                 snapshots.append({
                     "trainNumber": number,
                     "fetchedAt": datetime.now(timezone.utc).isoformat(),
                     "httpStatus": response.status,
-                    "rateLimitRemainingMonth": response.headers.get("X-RateLimit-Remaining-Month"),
+                    "rateLimitRemainingDay": response.headers.get("X-RateLimit-Remaining-Day"),
                     "payload": payload,
                 })
         except urllib.error.HTTPError as exc:
             body = exc.read().decode("utf-8", errors="replace")
             print(f"RailRadar returned HTTP {exc.code} for train {number}: {body[:300]}", file=sys.stderr)
             raise
+        if index < len(numbers) - 1:
+            # Free tier burst limit is 10 requests/minute.
+            time.sleep(7)
 
     OUTPUT.write_text(json.dumps({
         "provider": "RailRadar",
@@ -60,7 +65,7 @@ def main() -> int:
         "notice": "Train GPS/status is not a crossing gate signal and must not be used for safety decisions.",
         "snapshots": snapshots,
     }, indent=2) + "\n", encoding="utf-8")
-    print(f"Saved {len(snapshots)} RailRadar snapshot(s).")
+    print(f"Saved {len(snapshots)} RailRadar live-status snapshot(s).")
     return 0
 
 

@@ -1,5 +1,15 @@
 {
   "provider": "railradar",
+  "stations": {
+    "from": {
+      "code": "BYPL",
+      "name": "Baiyyappanahalli"
+    },
+    "to": {
+      "code": "BLRR",
+      "name": "Belandur Road"
+    }
+  },
   "trainNumbers": [],
-  "pollingNote": "Add only verified train numbers. The live API provides train status, not a guaranteed timetable."
+  "pollingNote": "The timetable is fetched for both directions. Live train status is refreshed twice daily to stay within the RailRadar free-tier request limits."
 }

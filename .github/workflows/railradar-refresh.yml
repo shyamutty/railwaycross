@@ -1,12 +1,27 @@
-name: Refresh RailRadar snapshots
+name: Refresh RailRadar timetable and live status
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'data/config.json'
+      - 'scripts/fetch_railradar.py'
+      - 'scripts/fetch_railradar_timetable.py'
+      - 'scripts/validate_data.py'
+      - 'web/App.tsx'
+      - '.github/workflows/railradar-refresh.yml'
   schedule:
-    - cron: '17 * * * *'
+    # Twice daily. The workflow makes 2 timetable requests plus one live
+    # request per train, staying within the free tier's 50 requests/day.
+    - cron: '17 0,12 * * *'
 
 permissions:
   contents: write
+
+concurrency:
+  group: railradar-refresh
+  cancel-in-progress: true
 
 jobs:
   refresh:
@@ -16,18 +31,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Fetch configured train snapshots
+      - name: Fetch scheduled trains in both directions
+        env:
+          RAILRADAR_API_KEY: ${{ secrets.RAILRADAR_API_KEY }}
+        run: python scripts/fetch_railradar_timetable.py
+      - name: Fetch live status for each train
         env:
           RAILRADAR_API_KEY: ${{ secrets.RAILRADAR_API_KEY }}
         run: python scripts/fetch_railradar.py
-      - name: Commit refreshed snapshots
+      - name: Validate timetable data
+        run: python scripts/validate_data.py
+      - name: Commit refreshed timetable and live snapshots
         run: |
-          if [ -f data/railradar_live.json ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/railradar_live.json
-            git diff --cached --quiet || git commit -m "data: refresh RailRadar train snapshots"
-            git push
-          else
-            echo "No verified train list or API key configured; nothing to commit."
-          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/config.json data/train-timings.json data/railradar_live.json
+          git diff --cached --quiet || git commit -m "data: refresh RailRadar timetable and live status"
+          git push

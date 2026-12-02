@@ -3,7 +3,11 @@ import timings from '../data/train-timings.json';
 type TrainTiming = {
   trainNumber: string;
   trainName: string;
-  scheduledTime: string;
+  trainType?: string;
+  fromStation: string;
+  departureTime: string;
+  toStation: string;
+  arrivalTime: string;
   direction: string;
   days: string;
   source: string;
@@ -23,28 +27,30 @@ export default function App() {
     <section className="panel">
       <div className="section-heading">
         <div>
-          <h2>Upcoming train timings</h2>
-          <p className="muted">Verified timetable entries</p>
+          <h2>Train timings</h2>
+          <p className="muted">Scheduled services in both directions</p>
         </div>
-        <span className="count">{entries.length} trains</span>
+        <span className="count">{entries.length} services</span>
       </div>
       {entries.length === 0 ? (
         <div className="empty">
           <div className="empty-icon">🕒</div>
-          <h3>No timings added yet</h3>
-          <p>Add verified train timings to <code>data/train-timings.json</code>. The dashboard will display them here.</p>
+          <h3>Timetable is being refreshed</h3>
+          <p>Verified train timings will appear here after the RailRadar schedule sync completes.</p>
         </div>
       ) : (
         <div className="table-wrap">
           <table>
-            <thead><tr><th>Train</th><th>Number</th><th>Time</th><th>Days</th><th>Direction</th></tr></thead>
-            <tbody>{entries.map(train => (
-              <tr key={train.trainNumber}>
-                <td><strong>{train.trainName}</strong></td>
+            <thead><tr><th>Train</th><th>Number</th><th>From</th><th>Departs</th><th>To</th><th>Arrives</th><th>Days</th></tr></thead>
+            <tbody>{entries.map((train, index) => (
+              <tr key={train.trainNumber + '-' + train.fromStation + '-' + index}>
+                <td><strong>{train.trainName}</strong><div className="muted">{train.trainType || ''}</div></td>
                 <td>{train.trainNumber}</td>
-                <td className="time">{train.scheduledTime}</td>
+                <td>{train.fromStation}</td>
+                <td className="time">{train.departureTime}</td>
+                <td>{train.toStation}</td>
+                <td className="time">{train.arrivalTime}</td>
                 <td>{train.days}</td>
-                <td>{train.direction}</td>
               </tr>
             ))}</tbody>
           </table>
@@ -54,9 +60,9 @@ export default function App() {
 
     <section className="notice" role="note">
       <strong>Travel information only</strong>
-      <p>Timings can change due to operational conditions. Confirm important journeys with official railway sources. Train location data does not indicate whether a railway gate is open or safe to cross.</p>
+      <p>Timings can change due to operational conditions. Confirm important journeys with official railway sources. Live train location is informational and must not be used for safety decisions.</p>
     </section>
 
-    <footer>Personal use · Last updated when the timetable data is changed</footer>
+    <footer>Personal use · Timetable and live status are refreshed automatically</footer>
   </main>;
 }
