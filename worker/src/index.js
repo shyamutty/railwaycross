@@ -37,7 +37,7 @@ export default {
 
     const numbers = [...new Set((Array.isArray(body.trainNumbers) ? body.trainNumbers : [])
       .map(value => String(value))
-      .filter(value => /^\\d{4,6}$/.test(value)))];
+      .filter(value => /^[0-9]{4,6}$/.test(value)))];
     if (numbers.length === 0 || numbers.length > 8) {
       return json({ error: "Provide between 1 and 8 valid train numbers." }, 400, origin);
     }
