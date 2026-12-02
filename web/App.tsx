@@ -82,7 +82,7 @@ function formatStamp(value: string) {
   }).format(new Date(value));
 }
 
-function liveSummary(snapshot?: LiveTrain) {
+function liveSummary(snapshot: LiveTrain | undefined, destinationCode: string) {
   const data = snapshot?.payload?.data;
   if (!data) return null;
   const train = data.route?.find(stop =>
@@ -170,7 +170,7 @@ export default function App() {
         <div className="train-list">
           {relevant.map(({ train, currentlyOnSection }) => {
             const snapshot = live[train.trainNumber];
-            const summary = liveSummary(snapshot);
+            const summary = liveSummary(snapshot, train.toStation);
             const data = summary?.data;
             return <article className="train-card" key={train.trainNumber + train.fromStation}>
               <div className="train-main">
