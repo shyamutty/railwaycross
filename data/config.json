@@ -16,5 +16,5 @@
     "66583",
     "66584"
   ],
-  "pollingNote": "The timetable is fetched for both directions. Live train status is refreshed twice daily to stay within the RailRadar free-tier request limits."
+  "pollingNote": "Live train status is fetched once when the dashboard page loads, only for trains scheduled within the next four hours or currently on the BYPL–BLRR section. No scheduled or background polling is performed."
 }
